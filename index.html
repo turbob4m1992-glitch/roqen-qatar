@@ -3,13 +3,14 @@
 <head>
     <meta charset="utf-8">
     <title>Roqen Contracting | Civil Engineering, Construction & HVAC Qatar</title>
-    
+
     <!-- 1. ADVANCED SEO & QATAR MARKET REACH -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Roqen Contracting & Cleaning W.L.L. Doha: Qatar's choice for Civil Engineering, HVAC, and Construction. Premium infrastructure and technical management since 2011.">
     <meta name="keywords" content="Construction in Qatar, Roqen Qatar, Civil Engineering Doha, HVAC Services Qatar, General Contracting Qatar, MEP Companies Doha, Building Maintenance Qatar, Roqen Contracting and Cleaning">
     <meta name="author" content="Keyframe Global">
-    
+    <meta name="theme-color" content="#012a5e">
+
     <!-- Geo-tagging for Local Search Dominance -->
     <meta name="geo.region" content="QA">
     <meta name="geo.placename" content="Doha">
@@ -57,39 +58,115 @@
       }
     }
     </script>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Warm up the Maps embed hosts so the frame is not paying DNS+TLS on scroll -->
+    <link rel="preconnect" href="https://www.google.com">
+    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
     <link rel="preload" as="image" href="hero.webp">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    
+
     <style>
         :root {
+            /* Brand */
             --primary: #f9b208;
+            --primary-bright: #ffc93c;
+            --primary-deep: #d99400;
+            --primary-grad: linear-gradient(135deg, #ffc93c 0%, #f9b208 55%, #e5a105 100%);
             --secondary: #012a5e;
+            --secondary-soft: #023a7e;
+            --navy-deep: #001129;
             --dark: #1a1c20;
-            --light: #f8f9fa;
+            --light: #f5f7fb;
             --white: #ffffff;
+
+            /* Ink scale */
+            --ink: #0b1c33;
+            --body-text: #4a5768;
+            --muted: #6d7c90;
+            --line: rgba(1, 42, 94, 0.10);
+
+            /* Shape */
+            --r-sm: 8px;
+            --r-md: 14px;
+            --r-lg: 20px;
+            --r-xl: 26px;
+
+            /* Elevation - layered, low-opacity for a soft modern feel */
+            --shadow-xs: 0 1px 2px rgba(4, 20, 45, 0.05), 0 2px 8px rgba(4, 20, 45, 0.04);
+            --shadow-sm: 0 2px 6px rgba(4, 20, 45, 0.05), 0 10px 26px rgba(4, 20, 45, 0.06);
+            --shadow-md: 0 4px 12px rgba(4, 20, 45, 0.06), 0 20px 44px rgba(4, 20, 45, 0.09);
+            --shadow-lg: 0 10px 28px rgba(4, 20, 45, 0.09), 0 34px 76px rgba(4, 20, 45, 0.14);
+            --shadow-gold: 0 10px 30px rgba(249, 178, 8, 0.32);
+
+            /* Motion */
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Rhythm: matches the previous 8% gutter on common screens, caps on ultrawide */
+            --gutter: max(8%, (100% - 1240px) / 2);
+            --section-y: clamp(72px, 7.5vw, 112px);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; list-style: none !important; }
         html, body { width: 100%; margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
-        body { font-family: 'Open Sans', sans-serif; color: #444; line-height: 1.6; background: var(--white); -webkit-tap-highlight-color: transparent; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; color: var(--secondary); }
-        
+        body {
+            font-family: 'Inter', 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--body-text); line-height: 1.7; background: var(--white);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            font-size: 1.0625rem; letter-spacing: -0.005em;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif; font-weight: 800;
+            text-transform: uppercase; color: var(--secondary);
+            letter-spacing: -0.015em; line-height: 1.15;
+        }
+        h2 { font-size: clamp(1.5rem, 2.15vw, 2.05rem); }
+        p { max-width: 65ch; }
+        ::selection { background: var(--primary); color: var(--secondary); }
+        :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+        section[id] { scroll-margin-top: 110px; }
+
         img { display: block; max-width: 100%; height: auto; content-visibility: auto; }
 
+        /* Shared accents */
+        .eyebrow {
+            font-family: 'Montserrat', sans-serif; color: var(--primary-deep);
+            letter-spacing: 0.2em; margin-bottom: 18px; font-size: 0.78rem;
+            font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 12px;
+        }
+        .eyebrow::before {
+            content: ""; width: 28px; height: 2px; border-radius: 2px;
+            background: var(--primary-grad); flex: none;
+        }
+        .services .eyebrow, .location-section .eyebrow { justify-content: center; }
+
+        /* Scroll reveal (only active when JS is present) */
+        .has-js [data-reveal] { opacity: 0; transform: translateY(14px); }
+        .has-js [data-reveal].is-visible {
+            opacity: 1; transform: none;
+            transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+        }
+
         /* 1. TOPBAR */
-        .topbar { background: var(--white); padding: 12px 8%; display: flex; justify-content: space-between; font-size: 0.85rem; border-bottom: 1px solid #f0f0f0; position: relative; z-index: 10; }
-        .topbar-info span { margin-right: 30px; font-weight: 600; color: var(--secondary); display: inline-flex; align-items: center; }
+        .topbar {
+            background: linear-gradient(90deg, var(--navy-deep), var(--secondary) 55%, var(--secondary-soft));
+            padding: 11px var(--gutter); display: flex; justify-content: space-between;
+            font-size: 0.85rem; position: relative; z-index: 10; color: #d5e2f4;
+        }
+        .topbar-info span { margin-right: 30px; font-weight: 600; color: #d5e2f4; display: inline-flex; align-items: center; letter-spacing: 0.01em; }
+        .topbar-info a { color: inherit; text-decoration: none; transition: color 0.25s var(--ease); }
+        .topbar-info a:hover { color: var(--primary-bright); }
         .topbar-info i { color: var(--primary); margin-right: 10px; }
 
         /* 2. NAVIGATION */
-        nav { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 15px 8%; background: var(--white); position: sticky; top: 0; 
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px var(--gutter); background: var(--white); position: sticky; top: 0;
             z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.05); width: 100%;
         }
         .logo img { height: 60px; width: auto; object-fit: contain; }
@@ -101,125 +178,306 @@
         /* MOBILE MENU */
         .menu-toggle { display: none; font-size: 2rem; color: var(--secondary); cursor: pointer; border: none; background: transparent; padding: 10px; position: relative; z-index: 100001; outline: none; }
         .mobile-sidebar {
-            position: fixed; top: 0; right: -110%; width: 300px; height: 100vh;
-            background: #FFFFFF; z-index: 100000; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            padding: 100px 30px 40px; box-shadow: -15px 0 40px rgba(0,0,0,0.2);
+            position: fixed; top: 0; right: -110%; width: min(320px, 88vw); height: 100vh;
+            background: #FFFFFF; z-index: 100000; transition: right 0.45s var(--ease);
+            padding: 100px 28px 40px; box-shadow: -20px 0 60px rgba(4, 20, 45, 0.25);
             display: flex; flex-direction: column; overflow-y: auto;
         }
         .mobile-sidebar.active { right: 0; }
-        .mobile-sidebar a { color: var(--secondary); text-decoration: none; font-weight: 700; font-size: 1.2rem; padding: 18px 0; border-bottom: 1px solid #f0f0f0; width: 100%; display: block; }
-        .mobile-sidebar .nav-btn { margin-left: 0 !important; margin-top: 30px; width: 100%; text-align: center; background: var(--primary) !important; color: white !important; }
-        .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 99999; display: none; cursor: pointer; }
-        .menu-overlay.active { display: block; }
+        .mobile-sidebar a {
+            color: var(--secondary); text-decoration: none; font-family: 'Montserrat', sans-serif;
+            font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em; padding: 18px 2px;
+            border-bottom: 1px solid var(--line); width: 100%; display: block;
+            transition: color 0.25s var(--ease), padding-left 0.25s var(--ease);
+        }
+        .mobile-sidebar a:not(.nav-btn):hover { color: var(--primary-deep); padding-left: 10px; }
+        .mobile-sidebar .nav-btn {
+            margin-left: 0 !important; margin-top: 30px; width: 100%; text-align: center;
+            background: var(--primary-grad) !important; color: var(--secondary) !important;
+            border-bottom: 0; box-shadow: var(--shadow-gold); font-size: 0.9rem;
+            padding: 17px 24px;
+        }
+        .menu-overlay {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            background: rgba(2, 12, 28, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            z-index: 99999; opacity: 0; pointer-events: none; transition: opacity 0.4s var(--ease); cursor: pointer;
+        }
+        .menu-overlay.active { opacity: 1; pointer-events: auto; }
 
         /* 3. HERO SECTION */
-        .hero { 
-            height: 85vh; min-height: 550px; width: 100%;
-            background: linear-gradient(rgba(1,42,94,0.65), rgba(18,28,40,0.85)), url('hero.webp');
+        .hero {
+            height: 85vh; min-height: 550px; width: 100%; position: relative; isolation: isolate;
+            background:
+                radial-gradient(120% 90% at 50% 0%, rgba(1, 42, 94, 0.30) 0%, rgba(1, 20, 45, 0.80) 100%),
+                linear-gradient(180deg, rgba(1, 30, 66, 0.72) 0%, rgba(1, 24, 54, 0.52) 42%, rgba(2, 11, 24, 0.94) 100%),
+                url('hero.webp');
             background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white);
         }
-        .hero-content { max-width: 1100px; padding: 0 25px; animation: heroFadeIn 1s ease; }
-        .hero h5 { color: var(--primary); letter-spacing: 5px; margin-bottom: 20px; font-size: 1.1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); font-weight: 900; }
-        .hero h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); color: var(--white); line-height: 1.1; margin-bottom: 30px; text-shadow: 0 10px 25px rgba(0,0,0,0.8); }
-        
-        .breadcrumb-hero { display: flex; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; gap: 25px; }
-        .breadcrumb-hero li { font-weight: 700; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; color: #fff; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
-        .breadcrumb-hero li i { color: var(--primary); margin-right: 12px; font-size: 10px; }
-        
-        .hero-btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .btn-primary { background: var(--primary); color: var(--white); padding: 18px 45px; text-decoration: none; font-weight: 900; border-radius: 4px; transition: var(--transition); border: 2px solid var(--primary); display: inline-block; cursor: pointer; }
-        .btn-primary:hover { transform: translateY(-5px); background: #e0a007; box-shadow: 0 15px 30px rgba(249, 178, 8, 0.4); }
-        .btn-outline { background: transparent; color: var(--white); padding: 18px 45px; text-decoration: none; font-weight: 900; border-radius: 4px; transition: var(--transition); border: 2px solid var(--white); display: inline-block; cursor: pointer; }
-        .btn-outline:hover { transform: translateY(-5px); background: var(--white); color: var(--secondary); }
+        .hero-content { max-width: 1100px; padding: 0 25px; position: relative; z-index: 2; }
+        .hero-content > * { animation: heroFadeIn 0.9s var(--ease) both; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.3s; }
+        .hero h5 {
+            color: var(--primary); letter-spacing: 0.32em; margin-bottom: 22px; font-size: 0.9rem;
+            font-weight: 800; display: inline-flex; align-items: center; gap: 16px;
+        }
+        .hero h5::before, .hero h5::after {
+            content: ""; height: 2px; width: 34px; border-radius: 2px;
+            background: linear-gradient(90deg, rgba(249, 178, 8, 0), var(--primary));
+        }
+        .hero h5::after { background: linear-gradient(90deg, var(--primary), rgba(249, 178, 8, 0)); }
+        .hero h1 {
+            font-size: clamp(2.3rem, 6vw, 4.4rem); color: var(--white); line-height: 1.05;
+            margin-bottom: 32px; letter-spacing: -0.025em; font-weight: 900;
+            text-shadow: 0 2px 30px rgba(0, 12, 30, 0.55);
+        }
+
+        .breadcrumb-hero { display: flex; justify-content: center; margin-bottom: 42px; flex-wrap: wrap; gap: 12px; }
+        .breadcrumb-hero li {
+            font-family: 'Montserrat', sans-serif; font-weight: 700; display: flex; align-items: center;
+            text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; color: #fff;
+            padding: 9px 20px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        }
+        .breadcrumb-hero li i { color: var(--primary); margin-right: 10px; font-size: 7px; }
+
+        .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--primary-grad); color: var(--secondary); padding: 18px 42px;
+            text-decoration: none; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.04em;
+            border-radius: 12px; transition: var(--transition); border: 0;
+            display: inline-block; cursor: pointer; box-shadow: var(--shadow-gold);
+        }
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(249, 178, 8, 0.42); filter: brightness(1.04); }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.06); color: var(--white); padding: 18px 42px;
+            text-decoration: none; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.04em;
+            border-radius: 12px; transition: var(--transition); border: 1px solid rgba(255, 255, 255, 0.45);
+            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            display: inline-block; cursor: pointer;
+        }
+        .btn-outline:hover { transform: translateY(-4px); background: var(--white); color: var(--secondary); border-color: var(--white); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
 
         /* 4. ABOUT SECTION */
-        .section-padding { padding: 100px 8%; width: 100%; position: relative; }
+        .section-padding { padding: var(--section-y) var(--gutter); width: 100%; position: relative; }
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-        .exp-badge { position: absolute; top: -30px; left: -30px; background: var(--primary); color: white; padding: 40px; text-align: center; border-radius: 4px; z-index: 10; box-shadow: 10px 10px 30px rgba(0,0,0,0.1); }
-        .exp-badge h2 { font-size: 3.5rem; margin-bottom: -5px; color: white; line-height: 1; }
+        .about-img img { border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+        .exp-badge {
+            position: absolute; top: -30px; left: -30px; background: var(--primary-grad); color: var(--secondary);
+            padding: 36px 40px; text-align: center; border-radius: var(--r-md); z-index: 10;
+            box-shadow: var(--shadow-lg); font-weight: 700; letter-spacing: 0.06em; font-size: 0.82rem;
+            text-transform: uppercase; line-height: 1.5;
+        }
+        .exp-badge h2 { font-size: 3.4rem; margin-bottom: 2px; color: var(--secondary); line-height: 1; letter-spacing: -0.03em; }
+        .exp-badge--navy { background: linear-gradient(135deg, var(--secondary-soft), var(--secondary) 60%, var(--navy-deep)); color: #fff; left: auto; right: -20px; }
+        .exp-badge--navy h2 { color: #fff; }
+        .about-copy h2 { margin-bottom: 18px; }
+        .check-grid { margin-top: 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .check-item {
+            display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--secondary);
+            font-size: 0.92rem; letter-spacing: 0.01em; padding: 14px 16px; border-radius: var(--r-sm);
+            background: linear-gradient(180deg, rgba(1, 42, 94, 0.035), rgba(1, 42, 94, 0.015));
+            border: 1px solid var(--line); transition: var(--transition);
+        }
+        .check-item:hover { border-color: rgba(249, 178, 8, 0.5); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
+        .check-item i { color: var(--primary-deep); font-size: 1.05rem; }
 
         /* 5. FACTS SECTION - GOLD FOR VISIBILITY */
         .facts { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--dark); width: 100%; }
         .fact-card { position: relative; height: 400px; overflow: hidden; color: white; cursor: pointer; }
-        .fact-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45); transition: 0.8s cubic-bezier(0.2, 0, 0, 1); }
-        .fact-card:hover img { transform: scale(1.15); filter: brightness(0.3); }
-        .fact-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 50px; display: flex; flex-direction: column; justify-content: flex-end; z-index: 2; transition: var(--transition); }
-        .fact-overlay h3 { margin-bottom: 12px; font-size: 1.6rem; color: var(--primary); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
-        .fact-overlay p { color: #f2f2f2; font-weight: 600; }
+        .fact-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) saturate(1.05); transition: transform 0.9s var(--ease), filter 0.6s var(--ease); }
+        .fact-card::after {
+            content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(to top, rgba(2, 10, 24, 0.92) 0%, rgba(2, 10, 24, 0.35) 45%, rgba(2, 10, 24, 0.08) 100%);
+        }
+        .fact-card:hover img { transform: scale(1.08); filter: brightness(0.42) saturate(1.1); }
+        .fact-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 44px 40px; display: flex; flex-direction: column; justify-content: flex-end; z-index: 2; transition: transform 0.5s var(--ease); }
+        .fact-card:hover .fact-overlay { transform: translateY(-6px); }
+        .fact-overlay h3 { margin-bottom: 14px; font-size: 1.45rem; color: var(--white); letter-spacing: -0.01em; position: relative; padding-bottom: 14px; }
+        .fact-overlay h3::after {
+            content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 34px;
+            border-radius: 3px; background: var(--primary-grad); transition: width 0.5s var(--ease);
+        }
+        .fact-card:hover .fact-overlay h3::after { width: 64px; }
+        .fact-overlay p { color: rgba(255, 255, 255, 0.82); font-weight: 500; font-size: 0.95rem; }
 
         /* 6. MISSION SECTION - SCALING FIXED */
         .features { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-        .mission-img-wrap { border-radius: 8px; overflow: hidden; box-shadow: 0 15px 45px rgba(0,0,0,0.1); max-height: 450px; position: relative; width: 100%; }
-        .mission-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-        .feat-item { display: flex; align-items: center; margin-bottom: 25px; font-weight: 700; color: var(--secondary); }
-        .feat-item i { color: var(--primary); font-size: 1.8rem; margin-right: 20px; }
+        .features-copy h2 { margin-bottom: 18px; }
+        .mission-img-wrap { max-height: 450px; position: relative; width: 100%; }
+        .mission-img-wrap img { width: 100%; height: 100%; max-height: 450px; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+        .feat-list { margin-top: 35px; display: grid; gap: 12px; }
+        .feat-item {
+            display: flex; align-items: center; gap: 18px; font-weight: 600; color: var(--secondary);
+            font-size: 0.95rem; padding: 14px 4px; border-bottom: 1px solid var(--line);
+            transition: var(--transition);
+        }
+        .feat-item:hover { padding-left: 10px; border-color: rgba(249, 178, 8, 0.45); }
+        .feat-item i {
+            color: var(--primary-deep); font-size: 1.05rem; flex: none;
+            width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(249, 178, 8, 0.12); border-radius: 12px;
+        }
 
         /* 7. CORE ACTIVITIES */
         .services { background: var(--light); text-align: center; }
-        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
-        .service-item { background: var(--white); transition: var(--transition); border-radius: 8px; overflow: hidden; box-shadow: 0 15px 45px rgba(0,0,0,0.04); text-align: left; }
-        .service-item:hover { transform: translateY(-12px); box-shadow: 0 25px 60px rgba(0,0,0,0.1); }
-        .service-item img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; background: #eee; }
-        .service-content { padding: 35px; }
-        .service-item h4 { font-size: 1.2rem; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 15px; }
+        .services h2 { margin-bottom: 8px; }
+        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+        .service-item {
+            background: var(--white); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+            border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-xs);
+            text-align: left; border: 1px solid var(--line); display: flex; flex-direction: column;
+        }
+        .service-item:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: rgba(249, 178, 8, 0.35); }
+        .service-item .img-wrap { overflow: hidden; }
+        .service-item img { width: 100%; height: 250px; object-fit: cover; background: #eee; transition: transform 0.8s var(--ease); }
+        .service-item:hover img { transform: scale(1.06); }
+        .service-content { padding: 30px 32px 34px; }
+        .service-item h4 { font-size: 1.08rem; margin-bottom: 12px; letter-spacing: 0.01em; position: relative; padding-left: 16px; }
+        .service-item h4::before {
+            content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 4px;
+            border-radius: 4px; background: var(--primary-grad);
+        }
+        .service-content p { font-size: 0.95rem; color: var(--muted); }
 
         /* 8. HEADQUARTERS LOCATION SECTION */
         .location-section { background: var(--white); text-align: center; }
-        .map-container { 
-            width: 100%; height: 450px; border-radius: 12px; overflow: hidden; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.1); margin-top: 50px; background: #f0f0f0;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        .map-container {
+            width: 100%; border-radius: var(--r-xl); overflow: hidden;
+            box-shadow: var(--shadow-md); margin-top: 46px; border: 1px solid var(--line);
+            background: linear-gradient(180deg, #fbfcfe, #f2f5f9);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px;
         }
-        .btn-map { background: var(--secondary); color: white !important; padding: 15px 35px; text-decoration: none; font-weight: 800; border-radius: 4px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; transition: 0.3s; }
-        .btn-map:hover { background: var(--primary); transform: translateY(-3px); }
+        /* The embed is a heavy third-party frame: reserve its box and show a skeleton
+           so the section never sits blank or shifts while it streams in. */
+        .map-frame { position: relative; width: 100%; height: 420px; border-radius: var(--r-md); overflow: hidden; background: #e9edf3; }
+        .map-frame::after {
+            content: ""; position: absolute; inset: 0; z-index: 0;
+            background: linear-gradient(100deg, #e9edf3 30%, #f4f7fb 50%, #e9edf3 70%);
+            background-size: 220% 100%; animation: mapSkeleton 1.3s linear infinite;
+        }
+        .map-frame.loaded::after { display: none; }
+        .map-frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; display: block; border: 0; }
+        @keyframes mapSkeleton { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+        .btn-map {
+            background: var(--secondary); color: white !important; padding: 15px 32px; text-decoration: none;
+            font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em;
+            border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px;
+            transition: var(--transition); box-shadow: 0 6px 18px rgba(1, 42, 94, 0.22);
+        }
+        .btn-map:hover { background: var(--primary-deep); transform: translateY(-3px); box-shadow: var(--shadow-gold); }
 
         /* 9. DIRECT CONTACT SECTION */
-        .appointment { 
-            background: linear-gradient(rgba(1,42,94,0.92), rgba(18,28,40,0.96)), url('service1.webp'); 
-            background-size: cover; background-position: center; color: white; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; 
+        .appointment {
+            background:
+                linear-gradient(120deg, rgba(1, 30, 66, 0.95) 0%, rgba(1, 20, 46, 0.93) 45%, rgba(2, 11, 24, 0.97) 100%),
+                url('service1.webp');
+            background-size: cover; background-position: center; color: white; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; isolation: isolate;
         }
-        .contact-methods { display: grid; gap: 20px; width: 100%; }
-        .contact-card { 
-            background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); padding: 40px; 
-            border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
-            display: flex; align-items: center; gap: 25px; transition: var(--transition); 
+        .appointment::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+            background: radial-gradient(60% 60% at 15% 20%, rgba(249, 178, 8, 0.14), rgba(249, 178, 8, 0) 70%);
+        }
+        .appointment h2 { color: white; margin-bottom: 18px; }
+        .appointment p { color: rgba(255, 255, 255, 0.78); }
+        .contact-methods { display: grid; gap: 16px; width: 100%; }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            padding: 28px 32px; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex; align-items: center; gap: 22px; transition: var(--transition);
             text-decoration: none; color: white;
         }
-        .contact-card:hover { background: rgba(255,255,255,0.15); transform: translateX(10px); border-color: var(--primary); }
-        .contact-card i { font-size: 2.8rem; color: var(--primary); }
-        .contact-card h4 { font-size: 1.4rem; color: var(--primary); margin-bottom: 5px; }
-        .contact-card p { opacity: 1; font-size: 1rem; font-weight: 700; color: white; }
+        .contact-card:hover { background: rgba(255, 255, 255, 0.12); transform: translateX(8px); border-color: rgba(249, 178, 8, 0.6); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
+        .contact-card i {
+            font-size: 1.5rem; color: var(--primary); flex: none;
+            width: 60px; height: 60px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 16px; background: rgba(249, 178, 8, 0.12); border: 1px solid rgba(249, 178, 8, 0.22);
+            transition: var(--transition);
+        }
+        .contact-card:hover i { background: rgba(249, 178, 8, 0.2); transform: scale(1.05); }
+        .contact-card h4 { font-size: 1.05rem; color: var(--primary); margin-bottom: 4px; letter-spacing: 0.02em; }
+        .contact-card p { opacity: 1; font-size: 1rem; font-weight: 600; color: white; margin: 0; }
 
         /* 11. FOOTER */
-        footer { background: var(--secondary); color: white; padding: 100px 8% 0; }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr; gap: 60px; padding-bottom: 80px; }
-        .footer-grid h4 { color: white; margin-bottom: 30px; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; }
-        .footer-grid p { color: #bdc3c7; font-size: 0.95rem; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; }
+        footer {
+            background: linear-gradient(180deg, var(--secondary) 0%, #011c40 60%, #00142f 100%);
+            color: white; padding: clamp(72px, 7vw, 100px) var(--gutter) 0; position: relative;
+        }
+        footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--primary-grad); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr; gap: 60px; padding-bottom: 70px; }
+        .footer-brand { color: white; margin-bottom: 22px; font-size: 1.9rem; letter-spacing: -0.01em; }
+        .footer-brand span { color: var(--primary); }
+        .footer-grid h4 { color: white; margin-bottom: 26px; font-size: 1rem; letter-spacing: 0.04em; position: relative; padding-bottom: 10px; display: inline-block; }
+        .footer-grid h4::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; border-radius: 2px; background: var(--primary-grad); }
+        .footer-grid p { color: #b8c6d9; font-size: 0.94rem; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+        .footer-grid p i { color: var(--primary); width: 18px; text-align: center; }
+        .footer-grid a { color: inherit; text-decoration: none; transition: color 0.25s var(--ease); }
+        .footer-grid a:hover { color: var(--primary-bright); }
+        .footer-arrow { color: var(--primary); font-weight: 700; }
 
         /* 12. DESIGNER BAR */
         .designer-bar {
-            background: #001a3d; padding: 25px 8%; 
+            background: rgba(0, 8, 22, 0.55); padding: 22px var(--gutter);
             display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            margin-inline: calc(var(--gutter) * -1);
         }
-        .credit-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #95a5a6; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+        .credit-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #93a4ba; font-size: 0.85rem; font-weight: 600; transition: color 0.25s var(--ease); }
         .credit-link:hover { color: var(--primary); }
-        .credit-link img { height: 28px; transition: 0.3s; background: transparent; }
+        .credit-link img { height: 28px; transition: var(--transition); background: transparent; }
+        .credit-link:hover img { transform: scale(1.08); }
+        .copyright { font-size: 0.82rem; color: #93a4ba; }
 
         @media (max-width: 1024px) {
+            :root { --gutter: 6%; }
             .topbar, .nav-links { display: none !important; }
-            nav { padding: 10px 5% !important; justify-content: space-between !important; height: 80px !important; }
+            nav { padding: 10px var(--gutter) !important; justify-content: space-between !important; height: 80px !important; }
             .menu-toggle { display: block !important; }
-            .section-padding { padding: 60px 6% !important; }
-            .about-grid, .features, .appointment, .facts, .footer-grid, .service-grid { grid-template-columns: 1fr !important; gap: 40px !important; display: block !important; }
-            .fact-card, .service-item, .contact-card { margin-bottom: 30px; }
-            .hero h1 { font-size: 2.1rem !important; }
-            .exp-badge { position: relative !important; top: 0 !important; left: 0 !important; width: 100% !important; margin-bottom: 25px !important; padding: 30px !important; }
+            .about-grid, .features, .appointment, .footer-grid { grid-template-columns: 1fr !important; gap: 44px !important; }
+            .facts, .service-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .features-copy { order: -1; }
+            .hero h1 { font-size: clamp(2rem, 6.4vw, 2.6rem) !important; }
+            .exp-badge {
+                position: relative !important; top: 0 !important; left: 0 !important; right: auto !important;
+                width: 100% !important; margin-bottom: 22px !important; padding: 26px !important;
+            }
+            .exp-badge--navy { margin-bottom: 0 !important; margin-top: 22px !important; }
             .logo img { height: 50px !important; }
-            .designer-bar { flex-direction: column; gap: 15px; text-align: center; }
+            .designer-bar { flex-direction: column; gap: 14px; text-align: center; }
+            .service-item img { height: 210px; }
+            .fact-card { height: 340px; }
+            .fact-overlay { padding: 34px 30px; }
         }
 
-        @keyframes heroFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) {
+            :root { --gutter: 5%; }
+            body { font-size: 1rem; }
+            .facts, .service-grid { grid-template-columns: 1fr !important; }
+            .hero { height: auto; min-height: 0; padding: 90px 0 100px; }
+            .breadcrumb-hero { gap: 10px; }
+            .breadcrumb-hero li { font-size: 0.7rem; padding: 8px 15px; }
+            .hero h5 { letter-spacing: 0.22em; }
+            .hero h5::before, .hero h5::after { display: none; }
+            .hero-btns { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-outline { padding: 17px 28px; text-align: center; }
+            .contact-card, .service-content { padding: 24px; }
+            .map-container { padding: 14px; }
+            .map-container iframe { height: 320px; }
+        }
+
+        @keyframes heroFadeIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+            .has-js [data-reveal] { opacity: 1 !important; transform: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -237,8 +495,8 @@
 
     <div class="topbar">
         <div class="topbar-info">
-            <span><i class="fas fa-phone-alt"></i> +974 4036 0873</span>
-            <span><i class="fas fa-envelope"></i> info@roqen-qa.com</span>
+            <span><i class="fas fa-phone-alt"></i> <a href="tel:+97440360873">+974 4036 0873</a></span>
+            <span><i class="fas fa-envelope"></i> <a href="mailto:info@roqen-qa.com">info@roqen-qa.com</a></span>
         </div>
     </div>
 
@@ -246,7 +504,7 @@
         <div class="logo">
             <img src="logo.jpg" alt="Roqen Logo" width="300" height="217" decoding="async">
         </div>
-        <button class="menu-toggle" id="mobile-toggle" aria-label="Open Menu">
+        <button class="menu-toggle" id="mobile-toggle" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-sidebar">
             <i class="fas fa-bars"></i>
         </button>
         <div class="nav-links">
@@ -261,7 +519,7 @@
 
     <section class="hero">
         <div class="hero-content">
-            <h5>ROQEN CONTRACTING & CLEANING</h5>
+            <h5>ROQEN CONTRACTING &amp; CLEANING</h5>
             <h1>Engineering Excellence Across Qatar</h1>
             <ul class="breadcrumb-hero">
                 <li><i class="fas fa-circle"></i> COMMERCIAL</li>
@@ -276,22 +534,22 @@
     </section>
 
     <section class="section-padding about-grid" id="about">
-        <div class="about-img" style="position: relative;">
+        <div class="about-img" style="position: relative;" data-reveal>
             <div class="exp-badge">
                 <h2>15+</h2>
                 <p>YEARS OF<br>VISION</p>
             </div>
-            <img src="est.webp" alt="Engineering Excellence" loading="lazy" width="1200" height="800" decoding="async" style="border-radius: 8px;">
+            <img src="est.webp" alt="Engineering Excellence" loading="lazy" width="1200" height="800" decoding="async">
         </div>
-        <div>
-            <h6 style="color:var(--primary); letter-spacing:2px; margin-bottom:20px;">ESTABLISHED 2011</h6>
+        <div class="about-copy" data-reveal>
+            <h6 class="eyebrow">ESTABLISHED 2011</h6>
             <h2>Customized Solutions for Every Development</h2>
             <p>Roqen Contracting has consistently delivered world-class technical project management, maintaining the highest standards of safety, quality, and environmental responsibility across the State of Qatar.</p>
-            <div style="margin-top:35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-                <div style="display: flex; align-items: center; font-weight: 700; color: var(--secondary);"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> ON-TIME DELIVERY</div>
-                <div style="display: flex; align-items: center; font-weight: 700; color: var(--secondary);"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> 24/7 SUPPORT</div>
-                <div style="display: flex; align-items: center; font-weight: 700; color: var(--secondary);"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> ISO 9001:2015</div>
-                <div style="display: flex; align-items: center; font-weight: 700; color: var(--secondary);"><i class="fas fa-shield-alt" style="color: var(--primary); margin-right: 15px;"></i> QATAR VISION 2030</div>
+            <div class="check-grid">
+                <div class="check-item"><i class="fas fa-check-circle"></i> ON-TIME DELIVERY</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> 24/7 SUPPORT</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> ISO 9001:2015</div>
+                <div class="check-item"><i class="fas fa-shield-alt"></i> QATAR VISION 2030</div>
             </div>
         </div>
     </section>
@@ -316,19 +574,19 @@
     </section>
 
     <section class="section-padding features">
-        <div style="margin-bottom: 40px;">
-            <h6 style="color:var(--primary); letter-spacing:2px; margin-bottom:20px;">OUR MISSION</h6>
-            <h2>Excellence & Measured Improvement</h2>
+        <div class="features-copy" data-reveal>
+            <h6 class="eyebrow">OUR MISSION</h6>
+            <h2>Excellence &amp; Measured Improvement</h2>
             <p>Our mission is to strengthen our reputation for integrity and professionalism in the Qatar construction and manpower supply industry.</p>
-            <div style="margin-top:35px;">
-                <div style="display: flex; align-items: center; margin-bottom: 25px; font-weight: 700; color: var(--secondary);"><i class="fas fa-certificate" style="color: var(--primary); font-size: 1.8rem; margin-right: 20px;"></i> ISO 9001:2015 STANDARDS</div>
-                <div style="display: flex; align-items: center; margin-bottom: 25px; font-weight: 700; color: var(--secondary);"><i class="fas fa-history" style="color: var(--primary); font-size: 1.8rem; margin-right: 20px;"></i> 15+ YEARS OF VISION</div>
-                <div style="display: flex; align-items: center; margin-bottom: 25px; font-weight: 700; color: var(--secondary);"><i class="fas fa-users-cog" style="color: var(--primary); font-size: 1.8rem; margin-right: 20px;"></i> PROFESSIONAL TEAM</div>
+            <div class="feat-list">
+                <div class="feat-item"><i class="fas fa-certificate"></i> ISO 9001:2015 STANDARDS</div>
+                <div class="feat-item"><i class="fas fa-history"></i> 15+ YEARS OF VISION</div>
+                <div class="feat-item"><i class="fas fa-users-cog"></i> PROFESSIONAL TEAM</div>
             </div>
         </div>
-        <div class="mission-img-wrap">
-            <div class="exp-badge" style="left: auto; right: -20px; background:var(--secondary);">
-                <h2 style="color: white;">123+</h2>
+        <div class="mission-img-wrap" data-reveal>
+            <div class="exp-badge exp-badge--navy">
+                <h2>123+</h2>
                 <p>MAJOR<br>PROJECTS</p>
             </div>
             <img src="mission.webp" alt="Our Mission" loading="lazy" width="1920" height="1280" decoding="async">
@@ -336,31 +594,31 @@
     </section>
 
     <section class="section-padding services" id="services">
-        <h6 style="color:var(--primary); letter-spacing:2px; margin-bottom:20px;">CORE ACTIVITIES</h6>
-        <h2>Building and Infrastructure Solutions</h2>
+        <h6 class="eyebrow" data-reveal>CORE ACTIVITIES</h6>
+        <h2 data-reveal>Building and Infrastructure Solutions</h2>
         <div class="service-grid">
-            <div class="service-item">
-                <img src="service1.webp" alt="Building Construction" loading="lazy">
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service1.webp" alt="Building Construction" loading="lazy"></div>
                 <div class="service-content"><h4>Building Construction</h4><p>Comprehensive design for industrial sectors.</p></div>
             </div>
-            <div class="service-item">
-                <img src="service2.webp" alt="HVAC Services" loading="lazy">
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service2.webp" alt="HVAC Services" loading="lazy"></div>
                 <div class="service-content"><h4>HVAC Services</h4><p>Duct cleaning and installation systems.</p></div>
             </div>
-            <div class="service-item">
-                <img src="service3.webp" alt="Painting" loading="lazy">
-                <div class="service-content"><h4>Painting & Coating</h4><p>Industrial protective coatings.</p></div>
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service3.webp" alt="Painting" loading="lazy"></div>
+                <div class="service-content"><h4>Painting &amp; Coating</h4><p>Industrial protective coatings.</p></div>
             </div>
-            <div class="service-item">
-                <img src="service4.webp" alt="Plastering Repairs" loading="lazy">
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service4.webp" alt="Plastering Repairs" loading="lazy"></div>
                 <div class="service-content"><h4>Plastering Repairs</h4><p>Expert crack filling and structural leveling.</p></div>
             </div>
-            <div class="service-item">
-                <img src="service5.webp" alt="Marble & Tile" loading="lazy">
-                <div class="service-content"><h4>Marble & Tile</h4><p>Luxury flooring and precision tiling.</p></div>
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service5.webp" alt="Marble & Tile" loading="lazy"></div>
+                <div class="service-content"><h4>Marble &amp; Tile</h4><p>Luxury flooring and precision tiling.</p></div>
             </div>
-            <div class="service-item">
-                <img src="service6.webp" alt="Electrical Works" loading="lazy">
+            <div class="service-item" data-reveal>
+                <div class="img-wrap"><img src="service6.webp" alt="Electrical Works" loading="lazy"></div>
                 <div class="service-content"><h4>Electrical Works</h4><p>Design and commissioning of systems.</p></div>
             </div>
         </div>
@@ -368,23 +626,25 @@
 
     <!-- HEADQUARTERS LOCATION SECTION -->
     <section class="section-padding location-section" id="location">
-        <h6 style="color:var(--primary); letter-spacing:2px; margin-bottom:20px;">OUR HEADQUARTERS</h6>
-        <h2>Visit Us in Doha</h2>
+        <h6 class="eyebrow" data-reveal>OUR HEADQUARTERS</h6>
+        <h2 data-reveal>Visit Us in Doha</h2>
         <div class="map-container">
             <a href="https://share.google/i4Isi3CiQB4Vk7hwa" class="btn-map" target="_blank">
                 <i class="fas fa-map-marker-alt"></i> VIEW LOCATION ON GOOGLE MAPS
             </a>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.4578508496464!2d51.5034633!3d25.2854471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45dad09d31195d%3A0x6739b6e22c7104b4!2sRoyal%20Plaza!5e0!3m2!1sen!2sqa!4v1707831000000!5m2!1sen!2sqa" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            <div class="map-frame" id="map-frame">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.4578508496464!2d51.5034633!3d25.2854471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45dad09d31195d%3A0x6739b6e22c7104b4!2sRoyal%20Plaza!5e0!3m2!1sen!2sqa!4v1707831000000!5m2!1sen!2sqa" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Roqen Contracting headquarters location in Doha"></iframe>
+            </div>
         </div>
     </section>
 
     <section class="section-padding appointment" id="contact">
-        <div>
-            <h6 style="color:var(--primary); letter-spacing:2px; margin-bottom:20px;">GET IN TOUCH</h6>
-            <h2 style="color: white; text-shadow: 2px 2px 15px rgba(0,0,0,1);">Consult with Our Technical Team</h2>
+        <div data-reveal>
+            <h6 class="eyebrow">GET IN TOUCH</h6>
+            <h2>Consult with Our Technical Team</h2>
             <p>Reach us directly. Our management team is ready to discuss your infrastructure or manpower requirements in Qatar.</p>
         </div>
-        <div class="contact-methods">
+        <div class="contact-methods" data-reveal>
             <a href="https://wa.me/97455624384" class="contact-card" target="_blank">
                 <i class="fab fa-whatsapp"></i>
                 <div><h4>Chat on WhatsApp</h4><p>+974 5562 4384</p></div>
@@ -403,24 +663,24 @@
     <footer>
         <div class="footer-grid">
             <div>
-                <h2 style="color:white; margin-bottom:25px;">ROQEN<span>.</span></h2>
+                <h2 class="footer-brand">ROQEN<span>.</span></h2>
                 <p>Leading civil engineering firm in Qatar since 2011.</p>
             </div>
             <div>
                 <h4>Contact Us</h4>
-                <p><i class="fas fa-phone-alt"></i> +974 4036 0873</p>
-                <p><i class="fab fa-whatsapp" style="color:var(--primary);"></i> +974 5562 4384</p>
-                <p><i class="fas fa-envelope"></i> info@roqen-qa.com</p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+97440360873">+974 4036 0873</a></p>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/97455624384" target="_blank">+974 5562 4384</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:info@roqen-qa.com">info@roqen-qa.com</a></p>
             </div>
             <div>
                 <h4>Resources</h4>
-                <p>> <a href="#about" style="color:inherit; text-decoration:none;">About Company</a></p>
-                <p>> <a href="profile.pdf" target="_blank" style="color:inherit; text-decoration:none;">Company Profile</a></p>
+                <p><span class="footer-arrow">&gt;</span> <a href="#about">About Company</a></p>
+                <p><span class="footer-arrow">&gt;</span> <a href="profile.pdf" target="_blank">Company Profile</a></p>
             </div>
         </div>
-        
+
         <div class="designer-bar">
-            <div style="font-size: 0.8rem; color: #95a5a6;">
+            <div class="copyright">
                 &copy; 2026 Roqen Contracting and Cleaning W.L.L. All Rights Reserved.
             </div>
             <a href="https://keyframeglobal.com" class="credit-link" target="_blank">
@@ -431,6 +691,8 @@
     </footer>
 
     <script>
+        document.documentElement.classList.add('has-js');
+
         const mobileToggle = document.getElementById('mobile-toggle');
         const sidebar = document.getElementById('mobile-sidebar');
         const overlay = document.getElementById('overlay');
@@ -438,18 +700,44 @@
         function toggleMenu() {
             sidebar.classList.toggle('active');
             overlay.classList.toggle('active');
+            const open = sidebar.classList.contains('active');
             const icon = mobileToggle.querySelector('i');
-            if(sidebar.classList.contains('active')) {
-                icon.classList.remove('fa-bars'); icon.classList.add('fa-times');
-                document.body.style.overflow = 'hidden'; 
-            } else {
-                icon.classList.remove('fa-times'); icon.classList.add('fa-bars');
-                document.body.style.overflow = 'auto';
-            }
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-times', open);
+            mobileToggle.setAttribute('aria-expanded', open);
+            mobileToggle.setAttribute('aria-label', open ? 'Close Menu' : 'Open Menu');
+            document.body.style.overflow = open ? 'hidden' : 'auto';
         }
         mobileToggle.onclick = toggleMenu;
         overlay.onclick = toggleMenu;
         document.querySelectorAll('#mobile-sidebar a').forEach(link => { link.onclick = toggleMenu; });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sidebar.classList.contains('active')) toggleMenu();
+        });
+
+        /* Scroll reveal - fires ahead of the fold so nothing is waiting on the user */
+        const revealed = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px 18% 0px', threshold: 0 });
+            revealed.forEach(el => io.observe(el));
+        } else {
+            revealed.forEach(el => el.classList.add('is-visible'));
+        }
+
+        /* Drop the map skeleton once the embed paints */
+        const mapFrame = document.getElementById('map-frame');
+        const mapEl = mapFrame && mapFrame.querySelector('iframe');
+        if (mapEl) {
+            if (mapEl.complete) mapFrame.classList.add('loaded');
+            mapEl.addEventListener('load', () => mapFrame.classList.add('loaded'), { once: true });
+        }
     </script>
 </body>
 </html>
